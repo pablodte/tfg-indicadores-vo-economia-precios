@@ -1,0 +1,13 @@
+edicion,portada,fecha_pdf,url,sha256,paginas_grafico,primer_mes,ultimo_mes,meses
+2025-02,MARZO 2025,2025-03-13,https://www.coches.net/blog-profesionales/wp-content/uploads/2025/03/cochesnetMOBILITYTRENDS-MARZO.pdf,dfecea2f90cfa287f34f39a7e7a25bfed292ac9a7746955efb0ae1389a97b6c0,9 (precios) y 8 (variaciones),2023-01,2025-02,26
+2025-03,ABRIL 2025,2025-04-15,https://www.coches.net/blog-profesionales/wp-content/uploads/2025/04/MOBILITY-TRENDS-ABRIL-cochesnet.pdf,dd43c4d25e88a0edca1d87fd8a83afc20d75213a3d39afd48780afad6de15dfa,9,2024-03,2025-03,13
+2025-04,MAYO 2025,2025-05-12,https://www.coches.net/blog-profesionales/wp-content/uploads/2025/05/cochesnet_MOBILITYTRENDS_MAYO.pdf,3b4062fb612db75100e0eb47543afed91fdb89036484e18352c929ff56e6ed71,8,2024-04,2025-04,13
+2025-10,NOVIEMBRE 2025,2025-11-11,https://www.coches.net/blog-profesionales/wp-content/uploads/2025/11/MOBILITY-TRENDS-NOVIEMBRE.pdf,3c746a187536ad791241191498c25823c12172c9a622b998dee848aa438eb4a9,8,2024-10,2025-10,13
+2025-11,DICIEMBRE 2025,2025-12-17,https://www.coches.net/blog-profesionales/wp-content/uploads/2025/12/MOBILITY-TRENDS-DICIEMBRE_ok.pdf,ca5a998fff0d614359147e6d0ac799db53ebf0a4e30803e52e6c68b022f48bbd,8,2024-11,2025-11,13
+2025-12,CIERRE AÑO 2025,2026-01-14,https://www.coches.net/blog-profesionales/wp-content/uploads/2026/01/MOBILITY-TRENDS-ENERO-26_ok.pdf,835219a8963307bd5dedb80a76cd381aeb20da1b30a044cf706028a23547cd10,8,2024-12,2025-12,13
+2026-01,ENERO 2026,2026-02-16,https://www.coches.net/blog-profesionales/wp-content/uploads/2026/02/MOBILITY-TRENDS-ENERO_febrero2026_ok.pdf,4d3c499c417baca31de81c66ceedbd14590feb449d5ece511e9d050e387a8670,6,2025-01,2026-01,13
+2026-02,FEBRERO 2026,2026-03-10,https://www.coches.net/blog-profesionales/wp-content/uploads/2026/03/MOBILITY-TRENDS-FEBRERO26_ok.pdf,5a3829e8ae3f29cd281502abc10bc7e4ec1df23364a1392d8f01574db86059df,6,2025-02,2026-02,13
+2026-03,MARZO 2026,2026-04-13,https://www.coches.net/blog-profesionales/wp-content/uploads/2026/04/MOBILITY-TRENDS-MARZO26.pdf,6db2a324e51a67bb026c2cf418b332423e3da7eea04ab7c80f171100ce46e3e0,7,2025-03,2026-03,13
+2026-04,ABRIL 2026,2026-05-13,https://www.coches.net/blog-profesionales/wp-content/uploads/2026/05/MOBILITY-TRENDS-ABRIL26_mayo_OK.pdf,5e485f076d6333e195cf8aefd4073247e91ac61643461db507f2135780d66090,5,2025-04,2026-04,13
+2026-09,SEPTIEMBRE 2026,2026-10-21,https://www.coches.net/blog-profesionales/wp-content/uploads/2026/10/MOBILITY-TRENDS-SEPT.26_octubre.ok_.pdf,33a186f5733a409666bebee0e550b7bfc8e6e909079a39eb0f7ed8254519d781,5,2025-09,2026-09,13
+2026-10,OCTUBRE 2026,2026-11-23,https://www.coches.net/blog-profesionales/wp-content/uploads/2026/11/MOBILITY-TRENDS-OCT.26_noviembre-ok.pdf,f8b405770a51a368dfba56c20a8f3510b406271cbb7f956695a3dd3d4fe5cd8b,5,2025-10,2026-10,13

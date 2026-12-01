@@ -181,6 +181,60 @@ Series:
 
 - `prc_hicp_midx.M.I15.CP07112.ES`: IPC armonizado. Second-hand motor cars. España. Unidad: Index, 2015=100. Mensual, de 2015-12 a 2025-12 (121 observaciones). Origen: Eurostat. HICP - monthly data (index) (1996-2025) [prc_hicp_midx].
 
+## AUTO1 Group: índice de precios mayoristas de vehículos usados en Europa
+
+Archivo: `datos/muestra/auto1/auto1_indice_precios.csv`.
+143 filas. Serie completa en formato largo.
+
+AUTO1 Group no publica un fichero de datos: la serie completa está escrita en el código del gráfico de la página del índice y el script la lee de ahí. Es un índice de precios mayoristas, calculado con las transacciones de la propia empresa en Europa, no solo en España.
+
+Variables:
+
+- `serie` (texto): Identificador de la serie. AUTO1 Group no le asigna código: se usa AUTO1_GROUP_PRICE_INDEX.
+- `fecha` (fecha): Primer día del periodo al que se refiere el dato. Formato o unidad: AAAA-MM-DD.
+- `periodo` (texto): Mes de referencia. Formato o unidad: AAAA-MM.
+- `valor` (numérico): Valor de la serie tal como lo publica el origen. Formato o unidad: la de la serie (véase el catálogo).
+
+Series:
+
+- `AUTO1_GROUP_PRICE_INDEX`: AUTO1 Group Price Index. Precios mayoristas de vehículos usados en Europa, a partir de las transacciones de AUTO1 Group. Unidad: Índice, enero de 2015 = 100. Mensual, de 2015-01 a 2026-11 (143 observaciones). Origen: AUTO1 Group. AUTO1 Group Price Index (serie del gráfico de la página del índice).
+
+## coches.net: precio medio de oferta del vehículo de ocasión
+
+Archivo: `datos/muestra/cochesnet/cochesnet_precio_medio_oferta.csv`.
+169 filas. Transcripción manual de los rótulos del gráfico de precio medio de cada edición, una fila por edición y mes.
+
+Cada informe mensual trae un gráfico con el precio medio de oferta de los últimos meses (trece, por lo general) y su variación interanual. Las cifras están rotuladas dentro de una imagen, así que se han transcrito a mano de los PDF, edición por edición. El script comprueba que cada edición trae meses consecutivos y que la variación publicada coincide con la que resulta de los precios cuando el informe da los dos meses.
+
+El archivo conserva lo publicado en cada edición y no elige un valor por mes, porque coches.net ha recalculado la serie. La edición con datos de febrero de 2026 da para los mismos meses precios entre un 0,3 % y un 1,2 % más altos que las anteriores y variaciones interanuales distintas (octubre de 2025: +5,28 % antes y +4,0 % después). Las ediciones hasta la de enero de 2026 cubren de enero de 2023 a enero de 2026 con diferencias de 1 a 3 euros entre ellas; las posteriores, de febrero de 2025 a octubre de 2026. Cómo se empalman los dos tramos se decidirá en la ingeniería del dato.
+
+Antes de la edición con datos de enero de 2025 el informe calculaba el precio medio de otra manera, con valores en torno a 20.500 euros. Las ediciones 2025-02 y 2025-03 (portadas de marzo y abril de 2025) avisan del cambio de metodología. Esos valores no son comparables y no se incluyen.
+
+Variables:
+
+- `edicion` (texto): Edición del informe de la que sale la fila, identificada por su último mes con dato; su portada, la dirección del PDF y su huella están en cochesnet_ediciones.csv. Formato o unidad: AAAA-MM.
+- `periodo` (texto): Mes al que se refiere el precio. Formato o unidad: AAAA-MM.
+- `fecha` (fecha): Primer día del periodo al que se refiere el dato. Formato o unidad: AAAA-MM-DD.
+- `precio_medio_eur` (numérico): Precio medio de oferta de los vehículos de ocasión anunciados en coches.net ese mes, según esa edición. Formato o unidad: euros.
+- `variacion_interanual_pct` (numérico): Variación del precio medio respecto al mismo mes del año anterior, tal como la publica esa edición y con sus mismos decimales; vacío si la edición no la da para ese mes. Formato o unidad: porcentaje.
+
+## coches.net: ediciones del informe Mobility Trends usadas
+
+Archivo: `datos/muestra/cochesnet/cochesnet_ediciones.csv`.
+12 filas. Lista de las ediciones usadas, con la dirección y la huella SHA-256 de cada PDF.
+
+Variables:
+
+- `edicion` (texto): Último mes con dato de la edición. Formato o unidad: AAAA-MM.
+- `portada` (texto): Título de la portada del informe. Las ediciones publicadas hasta diciembre de 2025 llevan el mes de publicación; las publicadas desde febrero de 2026, el mes de los datos.
+- `fecha_pdf` (fecha): Fecha de creación que figura en el propio PDF. Formato o unidad: AAAA-MM-DD.
+- `url` (texto): Dirección del PDF.
+- `sha256` (texto): Huella SHA-256 del PDF descargado.
+- `paginas_grafico` (texto): Página o páginas del PDF donde está el gráfico transcrito.
+- `primer_mes` (texto): Primer mes transcrito de la edición. Formato o unidad: AAAA-MM.
+- `ultimo_mes` (texto): Último mes transcrito de la edición. Formato o unidad: AAAA-MM.
+- `meses` (numérico): Número de meses transcritos de la edición.
+
 ## Procedencia de cada archivo
 
 Archivo: `datos/muestra/procedencia.csv`.

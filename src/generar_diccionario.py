@@ -54,6 +54,30 @@ OTROS = {
         SERIE, FECHA, ("periodo", "texto", "Mes de referencia", "AAAA-MM", ""), VALOR]),
     "Eurostat": ("datos/muestra/eurostat/eurostat_ipca_coches_segunda_mano.csv", [
         SERIE, FECHA, ("periodo", "texto", "Mes de referencia", "AAAA-MM", ""), VALOR]),
+    "AUTO1 Group": ("datos/muestra/auto1/auto1_indice_precios.csv", [
+        ("serie", "texto", "Identificador de la serie. AUTO1 Group no le asigna código: se usa AUTO1_GROUP_PRICE_INDEX", "", ""),
+        FECHA, ("periodo", "texto", "Mes de referencia", "AAAA-MM", ""), VALOR]),
+    "coches.net": ("datos/muestra/cochesnet/cochesnet_precio_medio_oferta.csv", [
+        ("edicion", "texto", "Edición del informe de la que sale la fila, identificada por su último mes con dato; "
+                             "su portada, la dirección del PDF y su huella están en cochesnet_ediciones.csv", "AAAA-MM", ""),
+        ("periodo", "texto", "Mes al que se refiere el precio", "AAAA-MM", ""),
+        FECHA,
+        ("precio_medio_eur", "numérico", "Precio medio de oferta de los vehículos de ocasión anunciados en coches.net "
+                                         "ese mes, según esa edición", "euros", ""),
+        ("variacion_interanual_pct", "numérico", "Variación del precio medio respecto al mismo mes del año anterior, tal como "
+                                                 "la publica esa edición y con sus mismos decimales; vacío si la edición "
+                                                 "no la da para ese mes", "porcentaje", "")]),
+    "coches.net (ediciones)": ("datos/muestra/cochesnet/cochesnet_ediciones.csv", [
+        ("edicion", "texto", "Último mes con dato de la edición", "AAAA-MM", ""),
+        ("portada", "texto", "Título de la portada del informe. Las ediciones publicadas hasta diciembre de 2025 llevan "
+                             "el mes de publicación; las publicadas desde febrero de 2026, el mes de los datos", "", ""),
+        ("fecha_pdf", "fecha", "Fecha de creación que figura en el propio PDF", "AAAA-MM-DD", ""),
+        ("url", "texto", "Dirección del PDF", "", ""),
+        ("sha256", "texto", "Huella SHA-256 del PDF descargado", "", ""),
+        ("paginas_grafico", "texto", "Página o páginas del PDF donde está el gráfico transcrito", "", ""),
+        ("primer_mes", "texto", "Primer mes transcrito de la edición", "AAAA-MM", ""),
+        ("ultimo_mes", "texto", "Último mes transcrito de la edición", "AAAA-MM", ""),
+        ("meses", "numérico", "Número de meses transcritos de la edición", "", "")]),
     "Procedencia": ("datos/muestra/procedencia.csv", [
         ("archivo", "texto", "Archivo de datos/muestra al que se refiere la fila", "", ""),
         ("fuente", "texto", "Organismo y conjunto de datos de origen", "", ""),
@@ -74,6 +98,25 @@ OTROS = {
         ("observaciones", "numérico", "Número de periodos con dato", "", ""),
         ("origen", "texto", "Organismo, estadística y tabla de origen", "", ""),
         ("url_origen", "texto", "Dirección de descarga de la serie", "", "")]),
+}
+# Explicación de las fuentes que no se descargan como un fichero de datos
+NOTAS = {
+    "AUTO1 Group": "AUTO1 Group no publica un fichero de datos: la serie completa está escrita en el código del gráfico "
+                   "de la página del índice y el script la lee de ahí. Es un índice de precios mayoristas, calculado con "
+                   "las transacciones de la propia empresa en Europa, no solo en España.",
+    "coches.net": "Cada informe mensual trae un gráfico con el precio medio de oferta de los últimos meses (trece, por lo "
+                  "general) y su variación interanual. Las cifras están rotuladas dentro de una imagen, así que se han transcrito a mano "
+                  "de los PDF, edición por edición. El script comprueba que cada edición trae meses consecutivos y que la "
+                  "variación publicada coincide con la que resulta de los precios cuando el informe da los dos meses.\n\n"
+                  "El archivo conserva lo publicado en cada edición y no elige un valor por mes, porque coches.net ha "
+                  "recalculado la serie. La edición con datos de febrero de 2026 da para los mismos meses precios entre "
+                  "un 0,3 % y un 1,2 % más altos que las anteriores y variaciones interanuales distintas (octubre de 2025: "
+                  "+5,28 % antes y +4,0 % después). Las ediciones hasta la de enero de 2026 cubren de enero de 2023 a enero "
+                  "de 2026 con diferencias de 1 a 3 euros entre ellas; las posteriores, de febrero de 2025 a octubre de 2026. "
+                  "Cómo se empalman los dos tramos se decidirá en la ingeniería del dato.\n\n"
+                  "Antes de la edición con datos de enero de 2025 el informe calculaba el precio medio de otra manera, con "
+                  "valores en torno a 20.500 euros. Las ediciones 2025-02 y 2025-03 (portadas de marzo y abril de 2025) avisan del cambio de metodología. "
+                  "Esos valores no son comparables y no se incluyen.",
 }
 # Año base de los índices, comprobado con los propios datos (media anual igual a 100)
 BASES = {"CNTR6652": "2020 = 100", "CNTR7161": "2020 = 100", "IPC290751": "2025 = 100", "IPC291515": "2025 = 100",
@@ -163,12 +206,17 @@ def main():
                "Banco de España": "Banco de España: crédito al consumo y su tipo de interés",
                "OCDE": "OCDE: indicador adelantado compuesto de España",
                "Eurostat": "Eurostat: IPC armonizado de automóviles de segunda mano",
+               "AUTO1 Group": "AUTO1 Group: índice de precios mayoristas de vehículos usados en Europa",
+               "coches.net": "coches.net: precio medio de oferta del vehículo de ocasión",
+               "coches.net (ediciones)": "coches.net: ediciones del informe Mobility Trends usadas",
                "Procedencia": "Procedencia de cada archivo", "Catálogo de series": "Catálogo de series"}
     for conjunto, (archivo, variables) in OTROS.items():
         md += [f"## {titulos[conjunto]}", "", f"Archivo: `{archivo}`."]
         p = procedencia.get(archivo)
         if p:
             md.append(f"{p['filas']} filas. {p['transformacion'].split(';')[0]}.")
+        if conjunto in NOTAS:
+            md += ["", NOTAS[conjunto]]
         md += ["", "Variables:", ""]
         for nombre, tipo, descripcion, formato, valores in variables:
             linea = f"- `{nombre}` ({tipo}): {descripcion}."
