@@ -1,0 +1,21 @@
+# Datos en bruto: se descargan con los scripts de src/descarga y no se versionan
+datos/bruto/
+
+# Credenciales y configuración local
+.env
+.env.*
+*.key
+credenciales*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# Sistema
+.DS_Store
+Thumbs.db

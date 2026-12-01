@@ -1,2 +1,63 @@
-# tfg-indicadores-vo-economia-precios
-TFG Business Analytics UFV Curso 2026-27 Pablo: muestra de datos, diccionario de variables y código sobre el desarrollo
+# ¿Anticipa el mercado de vehículos de ocasión la evolución de la economía española?
+
+Repositorio del Trabajo de Fin de Grado de Pablo Domínguez Tejada (Grado en Business Analytics, Universidad Francisco de Vitoria, curso 2026-27): *¿Anticipa el mercado de vehículos de ocasión la evolución de la economía española? Indicadores adelantados, formación de precios y aplicación a la gestión de un concesionario*.
+
+Estado: anteproyecto (diciembre de 2026). El repositorio contiene la muestra de los datos que se van a usar, su diccionario de variables y los scripts que descargan cada fuente. El código de la ingeniería y del análisis del dato se añadirá durante el curso.
+
+## Contenido
+
+- `datos/muestra/`: una carpeta por fuente con la muestra o la serie descargada, y `procedencia.csv`, que anota de dónde y cuándo se descargó cada archivo y qué se hizo con él.
+- `docs/`: el diccionario de variables ([`diccionario_de_variables.md`](docs/diccionario_de_variables.md) y su versión en CSV), el catálogo de series temporales, el diseño de registro oficial de la DGT y sus tablas de códigos.
+- `src/descarga/`: un script por fuente. Cada uno descarga el fichero original, genera el archivo de `datos/muestra/` y actualiza la procedencia.
+- `src/generar_diccionario.py`: genera el diccionario a partir de los archivos anteriores.
+
+## Fuentes públicas incluidas
+
+Todas son fuentes oficiales de acceso libre. No se usan datos de Kaggle ni de repositorios compartidos.
+
+- **DGT, microdatos de transferencias y matriculaciones de vehículos.** Muestra aleatoria de 1.000 registros de cada fichero mensual, para el primer mes publicado (diciembre de 2014) y el último disponible (octubre de 2026). Los cuatro ficheros de origen tienen entre unos 100.000 y 400.000 registros cada uno y se descargan con el script. Objetivos 1 y 2. Origen: [transferencias](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Microdatos-de-Transferencias-de-Vehiculos-mensual/) y [matriculaciones](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Microdatos-de-Matriculaciones-de-Vehiculos-mensual/).
+- **INE.** Series completas de PIB y gasto en consumo final de los hogares (contabilidad trimestral, índices de volumen ajustados de estacionalidad y calendario, desde 1995), IPC general (desde 2002), IPC de automóviles de segunda mano (desde enero de 2017), coste salarial por trabajador (desde 2000) e índice de precios de la vivienda (desde 2007). Objetivos 1 a 3. Origen: [INEbase](https://www.ine.es/jaxiT3/Tabla.htm?t=67824), a través de su API.
+- **Seguridad Social.** Afiliación media mensual por provincia, total de regímenes, de enero de 2012 a octubre de 2026. Objetivo 1. Origen: [estadísticas de afiliados en alta laboral](https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/).
+- **Banco de España.** Saldo de préstamos para consumo a los hogares (desde diciembre de 1994) y tipo de interés de las nuevas operaciones de crédito al consumo (desde enero de 2003). Objetivo 1. Origen: Boletín Estadístico, tablas 3.21 y 19.4.
+- **OCDE.** Indicador adelantado compuesto de España, amplitud ajustada, de enero de 1985 a octubre de 2026. Es la referencia que el trabajo intenta superar. Objetivo 1. Origen: OECD Data Explorer, conjunto «Composite leading indicators».
+- **Eurostat.** IPC armonizado de automóviles de segunda mano en España (2015 = 100), de diciembre de 2015 a diciembre de 2025, último mes del conjunto de datos de Eurostat. Objetivos 2 y 3. Origen: [prc_hicp_midx](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_midx/default/table?lang=en).
+
+El periodo exacto, el número de observaciones y la dirección de descarga de cada serie están en [`docs/catalogo_de_series.csv`](docs/catalogo_de_series.csv).
+
+## Pendiente de incorporar
+
+- **Índices sectoriales de precios.** El índice mayorista europeo de [AUTO1 Group](https://www.auto1-group.com/index/) (enero de 2015 = 100) y el precio medio de oferta de coches.net se publican como notas e informes mensuales, no como ficheros de datos. La serie se compilará nota a nota, con la fecha y el enlace de cada una.
+- **Datos propios.** La captura diaria de subastas profesionales, la captura de anuncios minoristas y las operaciones de Auto DMD Care. Se incorporarán su diccionario y, según el caso, su muestra, cuando esté decidido el método de anonimización. Los datos de la empresa no incluyen clientes, matrículas ni bastidores.
+- **Fuentes sectoriales de contraste** (Ganvam, Faconauto, Asociación Española de Renting de Vehículos, coches.net Mobility Trends y Fleet People). Se citan en la memoria y no se usan para estimar modelos.
+
+## Formato de los archivos
+
+- CSV en UTF-8, separados por comas, con punto decimal y una fila de cabecera.
+- Series temporales en formato largo: una fila por serie y periodo, con `serie`, `fecha` (primer día del periodo, `AAAA-MM-DD`), `periodo` (`AAAA-MM` o `AAAA-Tn`) y `valor`.
+- Los valores no se transforman respecto del origen. En los microdatos de la DGT solo se quitan los espacios de relleno del formato de ancho fijo y se añade el número de línea del registro en el fichero original.
+- El bastidor de los vehículos aparece como lo publica la DGT desde febrero de 2025: los diez primeros caracteres y el resto con asteriscos. En los ficheros anteriores venía completo y el script lo enmascara igual.
+- Ningún dato se ha reconstruido ni estimado: todo lo que hay en `datos/muestra/` sale de un fichero descargado, identificado en `procedencia.csv` por su dirección, su fecha de descarga y su huella SHA-256.
+
+## Cómo reproducir la descarga
+
+Hace falta Python 3.9 o posterior. Los scripts solo usan la biblioteca estándar.
+
+```
+python src/descarga/dgt_microdatos.py
+python src/descarga/ine_series.py
+python src/descarga/seguridad_social_afiliacion.py
+python src/descarga/banco_de_espana_series.py
+python src/descarga/ocde_cli.py
+python src/descarga/eurostat_ipca.py
+python src/generar_diccionario.py
+```
+
+Los ficheros originales se guardan en `datos/bruto/`, que no se versiona. Para muestrear otros meses de la DGT basta con indicarlos: `python src/descarga/dgt_microdatos.py 202501 202502`. Los organismos revisan sus series, así que una descarga posterior puede dar valores distintos de los que hay aquí; la fecha de cada descarga está en `procedencia.csv`.
+
+## Condiciones de uso de los datos
+
+Los datos pertenecen a los organismos que los publican. Cada uno fija sus condiciones de reutilización en su aviso legal y aquí se cita siempre la fuente: [INE](https://www.ine.es/aviso_legal), [Eurostat](https://ec.europa.eu/eurostat/web/main/help/copyright-notice), [Banco de España](https://www.bde.es/wbe/es/pie/aviso-legal/), [Seguridad Social](https://www.seg-social.es/wps/portal/wss/internet/AvisoLegal), DGT y OCDE.
+
+## Uso de inteligencia artificial
+
+El uso de herramientas de inteligencia artificial en el trabajo se documenta, según la taxonomía CRediT, en un registro que se entrega con la memoria final.
