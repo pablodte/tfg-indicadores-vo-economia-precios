@@ -1,6 +1,6 @@
-# ¿Anticipa el mercado de vehículos de ocasión la evolución de la economía española?
+# ¿Qué anticipa el vehículo de ocasión sobre la economía española que no anticipa el vehículo nuevo?
 
-Repositorio del Trabajo de Fin de Grado de Pablo Domínguez Tejada (Grado en Business Analytics, Universidad Francisco de Vitoria, curso 2026-27): *¿Anticipa el mercado de vehículos de ocasión la evolución de la economía española? Indicadores adelantados, formación de precios y aplicación a la gestión de un concesionario*.
+Repositorio del Trabajo de Fin de Grado de Pablo Domínguez Tejada (Grado en Business Analytics, Universidad Francisco de Vitoria, curso 2026-27): *¿Qué anticipa el vehículo de ocasión sobre la economía española que no anticipa el vehículo nuevo? Indicadores adelantados, fijación de precios y decisiones de compra, precio y stock en un concesionario*.
 
 Estado: anteproyecto (diciembre de 2026). El repositorio contiene la muestra de los datos que se van a usar, su diccionario de variables y los scripts que descargan cada fuente. El código de la ingeniería y del análisis del dato se añadirá durante el curso.
 
