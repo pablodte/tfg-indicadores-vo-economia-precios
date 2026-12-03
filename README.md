@@ -6,7 +6,7 @@ Estado: anteproyecto (diciembre de 2026). El repositorio contiene la muestra de 
 
 ## Contenido
 
-- `datos/muestra/`: una carpeta por fuente con la muestra o la serie descargada, y `procedencia.csv`, que anota de dónde y cuándo se descargó cada archivo y qué se hizo con él.
+- `datos/muestra/`: una carpeta por fuente con la muestra o la serie descargada, `propios/` con la muestra anonimizada de los datos propios, y `procedencia.csv`, que anota de dónde y cuándo se descargó cada archivo y qué se hizo con él.
 - `docs/`: el diccionario de variables ([`diccionario_de_variables.md`](docs/diccionario_de_variables.md) y su versión en CSV), el catálogo de series temporales, el diseño de registro oficial de la DGT y sus tablas de códigos.
 - `src/descarga/`: un script por fuente. Cada uno descarga el fichero original, genera el archivo de `datos/muestra/` y actualiza la procedencia. La excepción es coches.net: sus cifras están dentro de gráficos y se han transcrito a mano, así que su script descarga los PDF y comprueba la transcripción.
 - `src/generar_diccionario.py`: genera el diccionario a partir de los archivos anteriores.
@@ -31,9 +31,16 @@ Los publican dos empresas del sector, no organismos oficiales, y ninguna ofrece 
 - **AUTO1 Group Price Index.** Índice mensual de precios mayoristas de vehículos usados en Europa (enero de 2015 = 100), de enero de 2015 a noviembre de 2026. La serie completa está en el código del gráfico de la [página del índice](https://www.auto1-group.com/index/) y el script la lee de ahí. Objetivos 2 y 3.
 - **coches.net, precio medio de oferta del vehículo de ocasión.** Precio medio mensual en euros y variación interanual, de enero de 2023 a octubre de 2026, transcritos a mano de los gráficos de doce ediciones del informe [Mobility Trends](https://www.coches.net/blog-profesionales/cochesnet-mobility-trends/). El archivo guarda lo publicado en cada edición, porque coches.net ha recalculado la serie y un mismo mes cambia de valor de una edición a otra; el detalle está en el diccionario. Objetivos 2 y 3.
 
+## Datos propios (muestra anonimizada)
+
+Tres tablas en `datos/muestra/propios/`, enlazadas por un código de vehículo común (`id_vehiculo`). Ninguna lleva clientes, matrículas, bastidores ni números de factura; las plataformas de subastas y los vendedores van codificados, y la tabla que relaciona cada código con su origen no se publica. El detalle de cada variable está en el diccionario.
+
+- **Subastas profesionales** (`subastas_lotes.csv`). Los 1.437 lotes publicados el 2 de diciembre de 2026 en cuatro plataformas profesionales de subastas de vehículos de ocasión (P1 a P4), con cierre entre el 3 y el 8 de diciembre: 1.093 coches distintos, porque una plataforma publica también lotes de las otras. Precio de salida, precio fijo o puja vigente en el momento de la captura, atributos del coche y, en una plataforma, daños declarados. Es la primera captura; las siguientes se añadirán con los mismos códigos. Objetivos 2 y 3.
+- **Anuncios de Auto DMD Care** (`anuncios.csv`). 323 anuncios de 181 coches en coches.net (y Milanuncios), Autocasión y la web de la empresa, insertados de enero de 2024 a noviembre de 2026, con precio, atributos, visitas, contactos y estado el 2 de diciembre de 2026. Objetivos 2 y 3.
+- **Ventas de Auto DMD Care** (`ventas.csv`). 133 ventas facturadas de enero de 2024 a noviembre de 2026, con mes, precio, régimen de IVA, tipo de cliente y, en 2026, canal de compra, canal de venta y días en stock. El precio de compra, los gastos y el margen no se publican. Objetivo 3.
+
 ## Pendiente de incorporar
 
-- **Datos propios.** La captura diaria de subastas profesionales, la captura de anuncios minoristas y las operaciones de Auto DMD Care. Se incorporarán su diccionario y, según el caso, su muestra, cuando esté decidido el método de anonimización. Los datos de la empresa no incluyen clientes, matrículas ni bastidores.
 - **Fuentes sectoriales de contraste** (Ganvam, Faconauto, Asociación Española de Renting de Vehículos, el resto del informe Mobility Trends de coches.net y Fleet People). Se citan en la memoria y no se usan para estimar modelos.
 
 ## Formato de los archivos
@@ -41,9 +48,9 @@ Los publican dos empresas del sector, no organismos oficiales, y ninguna ofrece 
 - CSV en UTF-8, separados por comas, con punto decimal y una fila de cabecera.
 - Series temporales en formato largo: una fila por serie y periodo, con `serie`, `fecha` (primer día del periodo, `AAAA-MM-DD`), `periodo` (`AAAA-MM` o `AAAA-Tn`) y `valor`.
 - El archivo de coches.net tiene una fila por edición del informe y mes, con el precio y la variación interanual que publica esa edición.
-- Los valores no se transforman respecto del origen. En los microdatos de la DGT solo se quitan los espacios de relleno del formato de ancho fijo y se añade el número de línea del registro en el fichero original.
+- Los valores de las fuentes públicas no se transforman respecto del origen. En los microdatos de la DGT solo se quitan los espacios de relleno del formato de ancho fijo y se añade el número de línea del registro en el fichero original.
 - El bastidor de los vehículos aparece como lo publica la DGT desde febrero de 2025: los diez primeros caracteres y el resto con asteriscos. En los ficheros anteriores venía completo y el script lo enmascara igual.
-- Ningún dato se ha reconstruido ni estimado: todo lo que hay en `datos/muestra/` sale de un fichero descargado, identificado en `procedencia.csv` por su dirección, su fecha de descarga y su huella SHA-256. Los PDF de coches.net se identifican uno a uno en `datos/muestra/cochesnet/cochesnet_ediciones.csv`.
+- Ningún dato se ha reconstruido ni estimado: todo lo que hay en `datos/muestra/` sale de un fichero descargado, identificado en `procedencia.csv` por su dirección, su fecha de descarga y su huella SHA-256. Los PDF de coches.net se identifican uno a uno en `datos/muestra/cochesnet/cochesnet_ediciones.csv`. Los datos propios salen de exportaciones y lecturas de paneles profesionales sin dirección pública: `procedencia.csv` anota su origen, la fecha y qué se ha eliminado o unificado.
 
 ## Cómo reproducir la descarga
 
@@ -65,7 +72,7 @@ Los ficheros originales se guardan en `datos/bruto/`, que no se versiona. Para m
 
 ## Condiciones de uso de los datos
 
-Los datos pertenecen a los organismos que los publican. Cada uno fija sus condiciones de reutilización en su aviso legal y aquí se cita siempre la fuente: [INE](https://www.ine.es/aviso_legal), [Eurostat](https://ec.europa.eu/eurostat/web/main/help/copyright-notice), [Banco de España](https://www.bde.es/wbe/es/pie/aviso-legal/), [Seguridad Social](https://www.seg-social.es/wps/portal/wss/internet/AvisoLegal), DGT y OCDE. El índice de AUTO1 Group y las cifras de coches.net pertenecen a esas empresas, que los publican en abierto; aquí se reproducen citando la fuente.
+Los datos pertenecen a los organismos que los publican. Cada uno fija sus condiciones de reutilización en su aviso legal y aquí se cita siempre la fuente: [INE](https://www.ine.es/aviso_legal), [Eurostat](https://ec.europa.eu/eurostat/web/main/help/copyright-notice), [Banco de España](https://www.bde.es/wbe/es/pie/aviso-legal/), [Seguridad Social](https://www.seg-social.es/wps/portal/wss/internet/AvisoLegal), DGT y OCDE. El índice de AUTO1 Group y las cifras de coches.net pertenecen a esas empresas, que los publican en abierto; aquí se reproducen citando la fuente. Los datos propios se publican anonimizados y solo como muestra de este trabajo.
 
 ## Uso de inteligencia artificial
 

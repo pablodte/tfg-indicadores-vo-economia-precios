@@ -78,12 +78,131 @@ OTROS = {
         ("primer_mes", "texto", "Primer mes transcrito de la edición", "AAAA-MM", ""),
         ("ultimo_mes", "texto", "Último mes transcrito de la edición", "AAAA-MM", ""),
         ("meses", "numérico", "Número de meses transcritos de la edición", "", "")]),
+    "Subastas (datos propios)": ("datos/muestra/propios/subastas_lotes.csv", [
+        ("id_lote", "texto", "Código del lote. Un mismo lote conserva su código en capturas posteriores. No guarda relación "
+                             "con la matrícula ni con el bastidor", "L y seis cifras", ""),
+        ("id_vehiculo", "texto", "Código del coche. Es el mismo en todas las plataformas en que se publica y en las tablas de "
+                                 "anuncios y ventas", "C y seis cifras", ""),
+        ("fecha_captura", "fecha", "Día de la descarga", "AAAA-MM-DD", ""),
+        ("plataforma", "texto", "Plataforma de subastas, codificada", "", "P1, P2, P3, P4"),
+        ("vendedor", "texto", "Entidad que vende el lote (sociedad de renting o entidad financiera), codificada. Cuando la "
+                              "plataforma no lo indica se toma de la publicación del mismo coche en otra plataforma", "",
+         "V1, V2, V3, otro o sin identificar"),
+        ("canal", "texto", "Canal de venta dentro de la plataforma, tal como lo nombra (solo P2)", "", "renting"),
+        ("modalidad", "texto", "Tipo de venta, agrupado en categorías genéricas", "",
+         "subasta, subasta sin negociación, adjudicación en el día, subasta abierta, precio fijo"),
+        ("cierre", "fecha y hora", "Fecha y hora de cierre del lote. Vacío en P1 y P4, que no la exportan. P2 da el día de la "
+                                   "semana: la fecha es el primer día con ese nombre a partir de la captura", "AAAA-MM-DD hh:mm", ""),
+        ("cierre_prorrogable", "texto", "Si el cierre se alarga cuando entran pujas en los últimos minutos (solo P2)", "", "sí, no"),
+        ("marca", "texto", "Marca, en mayúsculas, sin tildes y con el mismo nombre en todas las fuentes", "", ""),
+        ("modelo_version", "texto", "Modelo y versión tal como los publica la plataforma. En P2 el texto incluye además "
+                                    "combustible, potencia, puertas, cambio y color", "", ""),
+        ("tipo_vehiculo", "texto", "Tipo de vehículo según la plataforma; vacío en P1", "", "turismo, comercial"),
+        ("carroceria", "texto", "Carrocería, agrupada en categorías comunes a todas las fuentes (P1 y P4)", "",
+         "berlina, familiar, pequeño o compacto, SUV, 4x4 o pick-up, coupé, cabrio, monovolumen, comercial, otro"),
+        ("combustible", "texto", "Combustible (P2 y P4). En P2 se lee del texto de la versión y queda vacío cuando la "
+                                 "plataforma pone «Desconocido»", "",
+         "diésel, gasolina, híbrido, híbrido enchufable, eléctrico, GLP, gas natural, otro"),
+        ("cambio", "texto", "Tipo de cambio (P1, P2 y P4)", "", "manual, automático"),
+        ("potencia_cv", "numérico", "Potencia del motor (P2, cuando el texto la da en CV, y P4)", "CV", ""),
+        ("fecha_matriculacion", "texto", "Mes de la primera matriculación", "AAAA-MM", ""),
+        ("km", "numérico", "Kilómetros declarados", "km", ""),
+        ("color", "texto", "Color tal como lo publica la plataforma; en P2, unas veces en español y otras en inglés", "", ""),
+        ("provincia", "texto", "Provincia donde está el coche (P2 y P4; en P4 se deduce del nombre de la campa)", "", ""),
+        ("regimen_iva", "texto", "Régimen de IVA del lote", "", "IVA incluido, REBU"),
+        ("precio_salida_eur", "numérico", "Precio de salida (P4) o precio mínimo de la subasta (P1)", "euros", ""),
+        ("precio_fijo_eur", "numérico", "Precio de los lotes que se venden a precio fijo (P1)", "euros", ""),
+        ("puja_vigente_eur", "numérico", "Puja más alta en el momento de la captura (P2). Si nadie ha pujado, es el precio "
+                                         "de salida. Cambia hasta el cierre", "euros", ""),
+        ("precio_incluye_gastos_gestion", "texto", "Si el precio publicado incluye los gastos de gestión de la plataforma; "
+                                                   "vacío cuando la plataforma no lo indica", "", "no"),
+        ("valor_opciones_eur", "numérico", "Precio total de las opciones del coche según la plataforma (P4)", "euros", ""),
+        ("co2_g_km", "numérico", "Emisiones de CO2 (P4)", "g/km", ""),
+        ("danos_declarados", "texto", "Daños del informe de peritación, separados por « ; », cada uno como pieza / daño / "
+                                      "reparación, en inglés y tal como se publican (P3)", "", ""),
+        ("n_danos", "numérico", "Número de daños declarados (P3)", "", "")]),
+    "Anuncios (datos propios)": ("datos/muestra/propios/anuncios.csv", [
+        ("id_anuncio", "texto", "Código del anuncio", "A y cinco cifras", ""),
+        ("id_vehiculo", "texto", "Código del coche, el mismo que en las tablas de subastas y ventas", "C y seis cifras", ""),
+        ("enlace_vehiculo", "texto", "Cómo se ha identificado el coche del anuncio: por la matrícula que da el portal, o por "
+                                     "coincidir marca, kilómetros y precio con un único anuncio que sí la da. Vacío si no se "
+                                     "ha podido enlazar: el anuncio cuenta como un coche aparte", "", "matrícula, marca, km y precio"),
+        ("portal", "texto", "Dónde está publicado el anuncio. coches.net PRO es el panel profesional de coches.net, desde el "
+                            "que se publica también en Milanuncios", "", "coches.net PRO, Autocasión, web propia"),
+        ("publicado_cochesnet", "texto", "Si el anuncio estaba publicado en coches.net el día de la extracción (solo coches.net PRO)", "", "sí, no"),
+        ("publicado_milanuncios", "texto", "Si el anuncio estaba publicado en Milanuncios el día de la extracción (solo coches.net PRO)", "", "sí, no"),
+        ("estado", "texto", "Estado del anuncio el día de la extracción. Los paneles de coches.net y Autocasión solo distinguen "
+                            "publicado y no publicado; la web distingue en venta, en preparación y vendido (incluye los reservados)",
+         "", "publicado, no publicado, en venta, en preparación, vendido"),
+        ("fecha_publicacion", "fecha", "Alta del anuncio. Autocasión solo la muestra en los anuncios activos", "AAAA-MM-DD", ""),
+        ("fecha_baja", "fecha", "Baja del anuncio (solo algunos de la web)", "AAAA-MM-DD", ""),
+        ("precio_eur", "numérico", "Precio al contado anunciado el día de la extracción", "euros", ""),
+        ("marca", "texto", "Marca, con el mismo nombre en todas las fuentes", "", ""),
+        ("modelo", "texto", "Modelo tal como lo publica el portal", "", ""),
+        ("version", "texto", "Versión tal como la publica el portal (a veces recortada por el propio panel)", "", ""),
+        ("anio_matriculacion", "numérico", "Año de la primera matriculación", "AAAA", ""),
+        ("mes_matriculacion", "numérico", "Mes de la primera matriculación (solo Autocasión)", "MM", ""),
+        ("km", "numérico", "Kilómetros anunciados", "km", ""),
+        ("combustible", "texto", "Combustible", "", "diésel, gasolina, híbrido, híbrido enchufable, eléctrico, gas natural, otro"),
+        ("cambio", "texto", "Tipo de cambio", "", "manual, automático"),
+        ("potencia_cv", "numérico", "Potencia del motor", "CV", ""),
+        ("carroceria", "texto", "Carrocería, agrupada en las mismas categorías que las subastas", "", ""),
+        ("puertas", "numérico", "Número de puertas", "", ""),
+        ("plazas", "numérico", "Número de plazas", "", ""),
+        ("etiqueta_dgt", "texto", "Etiqueta medioambiental de la DGT", "", "0, ECO, C, B"),
+        ("garantia_meses", "numérico", "Garantía ofrecida", "meses", ""),
+        ("iva_deducible", "texto", "Si el anuncio indica IVA deducible (Autocasión y web)", "", "sí, no"),
+        ("n_fotos", "numérico", "Número de fotos del anuncio", "", ""),
+        ("visitas", "numérico", "Visitas acumuladas por el anuncio desde su publicación; en coches.net PRO, suma de coches.net "
+                                "y Milanuncios", "", ""),
+        ("contactos_total", "numérico", "Contactos recibidos por el anuncio (llamadas, mensajes, WhatsApp y otros), acumulados", "", ""),
+        ("contactos_telefono", "numérico", "Llamadas recibidas (solo coches.net PRO)", "", ""),
+        ("contactos_mensaje", "numérico", "Mensajes recibidos (solo coches.net PRO)", "", ""),
+        ("contactos_whatsapp", "numérico", "Contactos por WhatsApp (solo coches.net PRO)", "", ""),
+        ("favoritos", "numérico", "Veces que el anuncio se ha guardado como favorito", "", ""),
+        ("destacado", "texto", "Si el anuncio tenía activo un producto de visibilidad de pago el día de la extracción; en "
+                               "coches.net PRO solo se anota el sí", "", "sí, no"),
+        ("fecha_extraccion", "fecha", "Día de la lectura del panel", "AAAA-MM-DD", "")]),
+    "Ventas (datos propios)": ("datos/muestra/propios/ventas.csv", [
+        ("id_venta", "texto", "Código de la venta", "S y cinco cifras", ""),
+        ("id_vehiculo", "texto", "Código del coche, el mismo que en las tablas de subastas y anuncios. Tres coches se "
+                                 "vendieron dos veces y tienen dos filas", "C y seis cifras", ""),
+        ("fuente", "texto", "De dónde sale la venta: el programa de contabilidad de 2024-2025, el de 2026 completado con el "
+                            "panel de gestión, o solo el panel cuando la factura no estaba en la descarga", "", "Odoo, Holded y panel, panel"),
+        ("mes_venta", "texto", "Mes de la factura de venta", "AAAA-MM", ""),
+        ("marca", "texto", "Marca, con el mismo nombre en todas las fuentes", "", ""),
+        ("modelo_version", "texto", "Modelo y versión tal como figuran en la factura, sin la matrícula", "", ""),
+        ("anio_matriculacion", "numérico", "Año de la primera matriculación, tomado de los anuncios del coche; vacío si no "
+                                           "tiene anuncio enlazado", "AAAA", ""),
+        ("km", "numérico", "Kilómetros anunciados, tomados de los anuncios del coche", "km", ""),
+        ("combustible", "texto", "Combustible, tomado de los anuncios del coche", "", ""),
+        ("cambio", "texto", "Tipo de cambio, tomado de los anuncios del coche", "", ""),
+        ("potencia_cv", "numérico", "Potencia, tomada de los anuncios del coche", "CV", ""),
+        ("carroceria", "texto", "Carrocería, tomada de los anuncios del coche", "", ""),
+        ("fuente_atributos", "texto", "Portales de los que salen los atributos anteriores", "", ""),
+        ("precio_venta_total_eur", "numérico", "Importe total de la factura de venta, impuestos incluidos. En REBU suma la "
+                                               "línea del coche y la de costes y adecuaciones", "euros", ""),
+        ("base_imponible_eur", "numérico", "Base imponible total de la factura, tal como la registra el programa de contabilidad",
+         "euros", ""),
+        ("regimen_iva", "texto", "Régimen de IVA de la venta. «sin IVA desglosado»: la factura no lleva impuesto ni línea de "
+                                 "costes REBU", "", "general, REBU, exenta (entrega intracomunitaria), sin IVA desglosado"),
+        ("tipo_cliente", "texto", "Tipo de comprador", "", "particular, empresa"),
+        ("canal_compra", "texto", "De dónde compró el coche Auto DMD Care. V1 a V3 son los mismos vendedores codificados de "
+                                  "las subastas. En 2024-2025 solo consta cuando la factura de compra lleva la matrícula", "",
+         "V1, V2, V3, particular, gestión de venta, subasta (otra plataforma), subasta (sin identificar), otro"),
+        ("gestion_venta", "texto", "Si el coche era de un cliente y la empresa lo vendió por él (2026)", "", "sí, no"),
+        ("vehiculo_a_cuenta", "texto", "«sí» si el panel anota que el comprador entregó otro coche como parte del pago (2026)", "", "sí"),
+        ("dias_en_stock", "numérico", "Días en stock según el panel de gestión (2026)", "días", ""),
+        ("canal_venta", "texto", "Por dónde llegó el comprador, según el panel de gestión (2026, solo parte de las ventas)", "", "")]),
     "Procedencia": ("datos/muestra/procedencia.csv", [
         ("archivo", "texto", "Archivo de datos/muestra al que se refiere la fila", "", ""),
         ("fuente", "texto", "Organismo y conjunto de datos de origen", "", ""),
-        ("url_origen", "texto", "Dirección exacta de la que se descargó el fichero original", "", ""),
-        ("fecha_descarga_utc", "fecha y hora", "Momento de la descarga del fichero original", "AAAA-MM-DDThh:mm:ssZ", ""),
-        ("sha256_origen", "texto", "Huella SHA-256 del fichero original descargado", "", ""),
+        ("url_origen", "texto", "Dirección exacta de la que se descargó el fichero original; vacío en los datos propios, "
+                                "que no tienen dirección pública", "", ""),
+        ("fecha_descarga_utc", "fecha y hora", "Momento de la descarga del fichero original; en los datos propios, solo el día",
+         "AAAA-MM-DDThh:mm:ssZ o AAAA-MM-DD", ""),
+        ("sha256_origen", "texto", "Huella SHA-256 del fichero original descargado; vacío en los datos propios, que salen de "
+                                   "varios ficheros privados", "", ""),
         ("filas", "numérico", "Filas de datos del archivo, sin la cabecera", "", ""),
         ("periodo", "texto", "Periodo que cubre el archivo", "", ""),
         ("transformacion", "texto", "Qué se ha hecho con el fichero original para obtener el archivo", "", "")]),
@@ -117,6 +236,37 @@ NOTAS = {
                   "Antes de la edición con datos de enero de 2025 el informe calculaba el precio medio de otra manera, con "
                   "valores en torno a 20.500 euros. Las ediciones 2025-02 y 2025-03 (portadas de marzo y abril de 2025) avisan del cambio de metodología. "
                   "Esos valores no son comparables y no se incluyen.",
+    "Subastas (datos propios)":
+        "Captura propia del 2 de diciembre de 2026: los lotes publicados ese día en cuatro plataformas profesionales de "
+        "subastas de vehículos de ocasión a las que tiene acceso Auto DMD Care, con cierre entre el 3 y el 8 de diciembre. "
+        "Son 1.437 lotes y 1.093 coches distintos: una de las plataformas (P2) publica también lotes de las otras tres, así "
+        "que 344 coches aparecen dos veces (84 de P1, los 80 de P3 y 180 de P4). El mismo coche se reconoce por la matrícula o el bastidor cuando las dos plataformas los "
+        "exportan y, si no, por marca, kilómetros y mes de matriculación. Los coches de P1 que vende V2 aparecen en P2 con un "
+        "precio 200 euros más alto en 77 de 84 casos, y los de P4, con una puja 400 euros por encima del precio de salida en "
+        "165 de 180.\n\n"
+        "Las plataformas y los vendedores van codificados (P1 a P4 y V1 a V3) y la matrícula, el bastidor, el número de "
+        "catálogo y el enlace al lote se eliminan; la tabla que relaciona cada código con su origen es privada. Cada "
+        "plataforma exporta campos distintos: la descripción de cada variable dice cuáles la traen. No se observa el precio "
+        "final de adjudicación, sino el precio de salida, el precio fijo o la puja vigente en el momento de la captura, ni el "
+        "equipamiento, que ninguna plataforma exporta.",
+    "Anuncios (datos propios)":
+        "Lectura en pantalla, en modo de solo lectura, de los anuncios de Auto DMD Care el 2 de diciembre de 2026: los 155 "
+        "insertados desde enero de 2024 en el panel profesional de coches.net (quedan fuera 97 anteriores), los 71 de "
+        "Autocasión y los 97 de la web de la empresa. Hay una fila por anuncio y portal, 323 en total, que corresponden a 181 "
+        "coches: el mismo coche suele anunciarse en varios portales. La matrícula solo se usa para enlazar los anuncios del "
+        "mismo coche entre sí y con las ventas, y se elimina; también la referencia del anuncio en cada portal. De los "
+        "interesados solo se recogen los recuentos de contactos, nunca sus datos.\n\n"
+        "En siete anuncios de coches.net la ficha tiene desmarcado «Impuestos incluidos», así que su precio podría no "
+        "incluir el IVA; se recoge tal cual.",
+    "Ventas (datos propios)":
+        "Ventas de vehículos de Auto DMD Care facturadas entre enero de 2024 y noviembre de 2026: 133 ventas (45 en 2024, 44 "
+        "en 2025 y 44 en 2026), incluidas tres motos. Las de 2024 y 2025 salen del programa de contabilidad que la empresa "
+        "usaba entonces (Odoo); las de 2026, de Holded, completadas con el panel de gestión de la empresa, que añade el canal "
+        "de compra, el de venta y los días en stock. Una venta es una factura con una línea de coche. Cuando una factura se "
+        "anula con una rectificativa o se vuelve a emitir, cuenta la última.\n\n"
+        "Se eliminan el cliente, la matrícula, el número de factura y el día. El precio de compra, los gastos y el margen de "
+        "cada coche no se publican. Las facturas no traen los atributos del coche: el año, los kilómetros y el resto se toman "
+        "de sus anuncios cuando el coche tiene alguno enlazado.",
 }
 # Año base de los índices, comprobado con los propios datos (media anual igual a 100)
 BASES = {"CNTR6652": "2020 = 100", "CNTR7161": "2020 = 100", "IPC290751": "2025 = 100", "IPC291515": "2025 = 100",
@@ -159,7 +309,8 @@ def main():
           "[`diccionario_de_variables.csv`](diccionario_de_variables.csv), con una fila por variable; las series "
           "temporales se describen una a una en [`catalogo_de_series.csv`](catalogo_de_series.csv). Este documento se "
           "genera con `src/generar_diccionario.py`.", "",
-          "Los valores no se transforman respecto del origen. Las fechas de las series se escriben como `AAAA-MM-DD` "
+          "Los valores no se transforman respecto del origen, salvo en los datos propios, que se anonimizan y unifican "
+          "como se explica en su apartado. Las fechas de las series se escriben como `AAAA-MM-DD` "
           "(primer día del periodo). En los microdatos de la DGT se conservan como vienen (`DDMMAAAA`).", ""]
 
     md += ["## DGT: microdatos de transferencias y matriculaciones", "",
@@ -209,6 +360,9 @@ def main():
                "AUTO1 Group": "AUTO1 Group: índice de precios mayoristas de vehículos usados en Europa",
                "coches.net": "coches.net: precio medio de oferta del vehículo de ocasión",
                "coches.net (ediciones)": "coches.net: ediciones del informe Mobility Trends usadas",
+               "Subastas (datos propios)": "Datos propios: lotes de subastas profesionales",
+               "Anuncios (datos propios)": "Datos propios: anuncios de Auto DMD Care",
+               "Ventas (datos propios)": "Datos propios: ventas de Auto DMD Care",
                "Procedencia": "Procedencia de cada archivo", "Catálogo de series": "Catálogo de series"}
     for conjunto, (archivo, variables) in OTROS.items():
         md += [f"## {titulos[conjunto]}", "", f"Archivo: `{archivo}`."]
@@ -235,13 +389,6 @@ def main():
                           f"Origen: {s['origen']}.")
         md.append("")
 
-    md += ["## Datos propios (pendientes de incorporar)", "",
-           "El trabajo usa además tres conjuntos de datos propios. Todavía no están en el repositorio; se añadirán "
-           "su diccionario y, según el caso, su muestra, cuando esté decidido el método de anonimización.", "",
-           "- Captura diaria de subastas profesionales: precio de salida, equipamiento y daños declarados de cada lote.",
-           "- Captura de anuncios minoristas: precio, atributos y días en venta.",
-           "- Operaciones de Auto DMD Care: precios de compra y de venta, gastos y fechas, sin clientes, matrículas ni bastidores.",
-           ""]
     (DOCS / "diccionario_de_variables.md").write_text("\n".join(md), encoding="utf-8")
     print(f"diccionario: {len(filas)} variables; {len(series)} series; {len(codigos)} códigos de la DGT")
 
