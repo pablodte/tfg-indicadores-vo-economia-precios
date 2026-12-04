@@ -24,12 +24,13 @@ Todas son fuentes oficiales de acceso libre. No se usan datos de Kaggle ni de re
 
 El periodo exacto, el número de observaciones y la dirección de descarga de cada serie están en [`docs/catalogo_de_series.csv`](docs/catalogo_de_series.csv).
 
-## Índices sectoriales de precios incluidos
+## Fuentes sectoriales incluidas
 
 Los publican dos empresas del sector, no organismos oficiales, y ninguna ofrece un fichero de datos.
 
 - **AUTO1 Group Price Index.** Índice mensual de precios mayoristas de vehículos usados en Europa (enero de 2015 = 100), de enero de 2015 a noviembre de 2026. La serie completa está en el código del gráfico de la [página del índice](https://www.auto1-group.com/index/) y el script la lee de ahí. Objetivos 2 y 3.
 - **coches.net, precio medio de oferta del vehículo de ocasión.** Precio medio mensual en euros y variación interanual, de enero de 2023 a octubre de 2026, transcritos a mano de los gráficos de doce ediciones del informe [Mobility Trends](https://www.coches.net/blog-profesionales/cochesnet-mobility-trends/). El archivo guarda lo publicado en cada edición, porque coches.net ha recalculado la serie y un mismo mes cambia de valor de una edición a otra; el detalle está en el diccionario. Objetivos 2 y 3.
+- **coches.net, cifras de los informes Mobility Trends.** Las cifras que cada informe da en su texto, edición a edición: ventas de turismos de ocasión según Ideauto (total, variaciones, acumulado y reparto por combustible y antigüedad), matriculaciones de turismos nuevos según la DGT (ediciones de 2025), variación de la oferta y la demanda en coches.net y precio medio de oferta, total y por combustible y antigüedad. 286 cifras de las doce ediciones, cada una con la frase literal del PDF de la que sale y su página. Sirven de contraste y no se usan para estimar modelos. Objetivos 1 a 3.
 
 ## Datos propios (muestra anonimizada)
 
@@ -41,7 +42,7 @@ Tres tablas en `datos/muestra/propios/`, enlazadas por un código de vehículo c
 
 ## Pendiente de incorporar
 
-- **Fuentes sectoriales de contraste** (Ganvam, Faconauto, Asociación Española de Renting de Vehículos, el resto del informe Mobility Trends de coches.net y Fleet People). Se citan en la memoria y no se usan para estimar modelos.
+- **Fuentes sectoriales de contraste** (Ganvam, Faconauto, Asociación Española de Renting de Vehículos y Fleet People). Se citan en la memoria y no se usan para estimar modelos.
 
 ## Formato de los archivos
 
@@ -54,7 +55,7 @@ Tres tablas en `datos/muestra/propios/`, enlazadas por un código de vehículo c
 
 ## Cómo reproducir la descarga
 
-Hace falta Python 3.9 o posterior. Los scripts solo usan la biblioteca estándar.
+Hace falta Python 3.9 o posterior. Los scripts solo usan la biblioteca estándar; `cochesnet_indicadores.py` necesita además `pdftotext` (Poppler) para leer el texto de los PDF.
 
 ```
 python src/descarga/dgt_microdatos.py
@@ -65,6 +66,7 @@ python src/descarga/ocde_cli.py
 python src/descarga/eurostat_ipca.py
 python src/descarga/auto1_indice.py
 python src/descarga/cochesnet_mobility_trends.py
+python src/descarga/cochesnet_indicadores.py
 python src/generar_diccionario.py
 ```
 

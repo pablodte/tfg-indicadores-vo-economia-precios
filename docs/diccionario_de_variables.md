@@ -235,6 +235,30 @@ Variables:
 - `ultimo_mes` (texto): Último mes transcrito de la edición. Formato o unidad: AAAA-MM.
 - `meses` (numérico): Número de meses transcritos de la edición.
 
+## coches.net: cifras de los informes Mobility Trends por edición
+
+Archivo: `datos/muestra/cochesnet/cochesnet_indicadores.csv`.
+286 filas. Cifras leídas a mano del texto de cada edición (no de los gráficos), una fila por edición, periodo e indicador, con la frase literal y la página.
+
+Además del gráfico de precio, cada informe Mobility Trends da en su texto las cifras del mes: ventas de turismos de ocasión según Ideauto (total, variación, acumulado del año y reparto por combustible y antigüedad), matriculaciones de turismos nuevos según la DGT (solo en las ediciones de 2025), la variación de la oferta y de la demanda en coches.net y el precio medio de oferta, total y por combustible y antigüedad. El archivo recoge esas cifras con una fila por edición, periodo e indicador, para compararlas de un mes a otro y de una edición a otra. No todas las ediciones dan las mismas: el número de ediciones de cada indicador va de 1 a 12.
+
+Solo se recogen cifras escritas en el texto, no las que hay que leer en un gráfico, ni las que el informe da de forma aproximada («casi el 12%»). Cada fila lleva la frase literal y la página, y el script comprueba que la frase está en esa página del PDF. coches.net no siempre dice la base de las variaciones de oferta y demanda: en la edición de febrero de 2025 la demanda es mensual y desde la de marzo de 2025, cuando la indica, interanual. Las cifras de meses pasados permiten ver revisiones: las ventas de octubre de 2025 son 223.416 en su edición y 227.076 en la de octubre de 2026. Quedan fuera las encuestas de cada mes, que no se repiten, y los gráficos de oferta y demanda por combustible y antigüedad, que no llevan cifras.
+
+Variables:
+
+- `edicion` (texto): Edición del informe: último mes con dato, como en cochesnet_ediciones.csv. Formato o unidad: AAAA-MM.
+- `periodo` (texto): Mes o año al que se refiere el valor. Puede ser anterior a la edición cuando el informe da una cifra de un mes pasado; así se ven las revisiones de una edición a otra. Formato o unidad: AAAA-MM o AAAA.
+- `bloque` (texto): Apartado del informe. Valores: vehículo nuevo, vehículo de ocasión, oferta y demanda en coches.net, precio de oferta.
+- `indicador` (texto): Código del indicador (61 distintos); su significado va en la columna descripcion.
+- `descripcion` (texto): Qué mide el indicador.
+- `comparacion` (texto): Base de la variación, tal como la indica el informe; vacío en los niveles. «no indicada» cuando el texto no la dice. Valores: interanual, mensual, frente al trimestre anterior, no indicada.
+- `valor` (numérico): Valor publicado, sin transformar.
+- `unidad` (texto): Unidad del valor. Valores: unidades, %, euros.
+- `fuente_dato` (texto): Origen del dato según el informe. Valores: DGT, Ideauto, coches.net, coches.net (barómetro).
+- `pagina` (numérico): Página del PDF de la edición.
+- `cita` (texto): Frase literal del PDF de la que sale el valor.
+- `nota` (texto): Aclaraciones: redondeos del texto, cifras que el informe da como «más de», categorías distintas.
+
 ## Datos propios: lotes de subastas profesionales
 
 Archivo: `datos/muestra/propios/subastas_lotes.csv`.

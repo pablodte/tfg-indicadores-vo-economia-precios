@@ -78,6 +78,23 @@ OTROS = {
         ("primer_mes", "texto", "Primer mes transcrito de la edición", "AAAA-MM", ""),
         ("ultimo_mes", "texto", "Último mes transcrito de la edición", "AAAA-MM", ""),
         ("meses", "numérico", "Número de meses transcritos de la edición", "", "")]),
+    "coches.net (indicadores)": ("datos/muestra/cochesnet/cochesnet_indicadores.csv", [
+        ("edicion", "texto", "Edición del informe: último mes con dato, como en cochesnet_ediciones.csv", "AAAA-MM", ""),
+        ("periodo", "texto", "Mes o año al que se refiere el valor. Puede ser anterior a la edición cuando el informe da "
+                             "una cifra de un mes pasado; así se ven las revisiones de una edición a otra", "AAAA-MM o AAAA", ""),
+        ("bloque", "texto", "Apartado del informe", "",
+         "vehículo nuevo, vehículo de ocasión, oferta y demanda en coches.net, precio de oferta"),
+        ("indicador", "texto", "Código del indicador (61 distintos); su significado va en la columna descripcion", "", ""),
+        ("descripcion", "texto", "Qué mide el indicador", "", ""),
+        ("comparacion", "texto", "Base de la variación, tal como la indica el informe; vacío en los niveles. «no indicada» "
+                                 "cuando el texto no la dice", "",
+         "interanual, mensual, frente al trimestre anterior, no indicada"),
+        ("valor", "numérico", "Valor publicado, sin transformar", "", ""),
+        ("unidad", "texto", "Unidad del valor", "", "unidades, %, euros"),
+        ("fuente_dato", "texto", "Origen del dato según el informe", "", "DGT, Ideauto, coches.net, coches.net (barómetro)"),
+        ("pagina", "numérico", "Página del PDF de la edición", "", ""),
+        ("cita", "texto", "Frase literal del PDF de la que sale el valor", "", ""),
+        ("nota", "texto", "Aclaraciones: redondeos del texto, cifras que el informe da como «más de», categorías distintas", "", "")]),
     "Subastas (datos propios)": ("datos/muestra/propios/subastas_lotes.csv", [
         ("id_lote", "texto", "Código del lote. Un mismo lote conserva su código en capturas posteriores. No guarda relación "
                              "con la matrícula ni con el bastidor", "L y seis cifras", ""),
@@ -236,6 +253,20 @@ NOTAS = {
                   "Antes de la edición con datos de enero de 2025 el informe calculaba el precio medio de otra manera, con "
                   "valores en torno a 20.500 euros. Las ediciones 2025-02 y 2025-03 (portadas de marzo y abril de 2025) avisan del cambio de metodología. "
                   "Esos valores no son comparables y no se incluyen.",
+    "coches.net (indicadores)":
+        "Además del gráfico de precio, cada informe Mobility Trends da en su texto las cifras del mes: ventas de turismos "
+        "de ocasión según Ideauto (total, variación, acumulado del año y reparto por combustible y antigüedad), "
+        "matriculaciones de turismos nuevos según la DGT (solo en las ediciones de 2025), la variación de la oferta y de "
+        "la demanda en coches.net y el precio medio de oferta, total y por combustible y antigüedad. El archivo recoge "
+        "esas cifras con una fila por edición, periodo e indicador, para compararlas de un mes a otro y de una edición a "
+        "otra. No todas las ediciones dan las mismas: el número de ediciones de cada indicador va de 1 a 12.\n\n"
+        "Solo se recogen cifras escritas en el texto, no las que hay que leer en un gráfico, ni las que el informe da de "
+        "forma aproximada («casi el 12%»). Cada fila lleva la frase literal y la página, y el script comprueba que la "
+        "frase está en esa página del PDF. coches.net no siempre dice la base de las variaciones de oferta y demanda: "
+        "en la edición de febrero de 2025 la demanda es mensual y desde la de marzo de 2025, cuando la indica, interanual. Las "
+        "cifras de meses pasados permiten ver revisiones: las ventas de octubre de 2025 son 223.416 en su edición y "
+        "227.076 en la de octubre de 2026. Quedan fuera las encuestas de cada mes, que no se repiten, y los gráficos de "
+        "oferta y demanda por combustible y antigüedad, que no llevan cifras.",
     "Subastas (datos propios)":
         "Captura propia del 2 de diciembre de 2026: los lotes publicados ese día en cuatro plataformas profesionales de "
         "subastas de vehículos de ocasión a las que tiene acceso Auto DMD Care, con cierre entre el 3 y el 8 de diciembre. "
@@ -360,6 +391,7 @@ def main():
                "AUTO1 Group": "AUTO1 Group: índice de precios mayoristas de vehículos usados en Europa",
                "coches.net": "coches.net: precio medio de oferta del vehículo de ocasión",
                "coches.net (ediciones)": "coches.net: ediciones del informe Mobility Trends usadas",
+               "coches.net (indicadores)": "coches.net: cifras de los informes Mobility Trends por edición",
                "Subastas (datos propios)": "Datos propios: lotes de subastas profesionales",
                "Anuncios (datos propios)": "Datos propios: anuncios de Auto DMD Care",
                "Ventas (datos propios)": "Datos propios: ventas de Auto DMD Care",
